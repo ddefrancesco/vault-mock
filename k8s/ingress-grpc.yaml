@@ -1,0 +1,37 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grpc-vault-mock-ingress
+  namespace: vault-mock
+  annotations:
+    # Use NGINX ingress class
+    kubernetes.io/ingress.class: nginx
+
+    # Enable HTTP/2 backend
+    nginx.ingress.kubernetes.io/backend-protocol: "GRPC"
+
+    # SSL redirect
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+
+    # Timeouts for long-running RPCs
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+
+    # Connection keep-alive
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "30"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: grpc.vault-mock.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: vault-mock-grpc-svc
+            port:
+              number: 9000
+
+
+

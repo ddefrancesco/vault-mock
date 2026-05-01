@@ -1,0 +1,16 @@
+# traefik-grpc-ingressroute.yaml
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: vault-mock-grpc-ir
+  namespace: vault-mock
+spec:
+  entryPoints:
+    - grpc
+  routes:
+    - match: Host(`grpc.vault-mock.local`)
+      kind: Rule
+      services:
+        - name: vault-mock-grpc-svc
+          port: 9000
+          scheme: h2c  # HTTP/2 cleartext to backend

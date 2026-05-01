@@ -1,0 +1,68 @@
+Compose can now delegate builds to bake for better performance.
+ To do so, set COMPOSE_BAKE=true.
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [vault-mock internal] load build definition from Dockerfile.native-multistage
+#1 transferring dockerfile: 907B done
+#1 DONE 0.0s
+
+#2 [vault-mock internal] load metadata for quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-24
+#2 ...
+
+#3 [vault-mock internal] load metadata for quay.io/quarkus/ubi9-quarkus-micro-image:2.0
+#3 DONE 0.4s
+
+#2 [vault-mock internal] load metadata for quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-24
+#2 DONE 0.4s
+
+#4 [vault-mock internal] load .dockerignore
+#4 transferring context: 198B done
+#4 DONE 0.0s
+
+#5 [vault-mock internal] load build context
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [vault-mock build 2/8] COPY --chown=quarkus:quarkus --chmod=0755 mvnw /code/mvnw
+#6 ERROR: failed to calculate checksum of ref 114961fb-5f1f-4031-92d3-2c68db2b7f58::ay8myqn1su8rns3prdwoedsxp: "/mvnw": not found
+
+#7 [vault-mock build 5/8] WORKDIR /code
+#7 CACHED
+
+#8 [vault-mock build 6/8] RUN ./mvnw -B org.apache.maven.plugins:maven-dependency-plugin:3.8.1:go-offline
+#8 CACHED
+
+#9 [vault-mock build 7/8] COPY src /code/src
+#9 ERROR: failed to calculate checksum of ref 114961fb-5f1f-4031-92d3-2c68db2b7f58::ay8myqn1su8rns3prdwoedsxp: "/src": not found
+
+#10 [vault-mock build 4/8] COPY --chown=quarkus:quarkus pom.xml /code/
+#10 ERROR: failed to calculate checksum of ref 114961fb-5f1f-4031-92d3-2c68db2b7f58::ay8myqn1su8rns3prdwoedsxp: "/pom.xml": not found
+
+#11 [vault-mock build 3/8] COPY --chown=quarkus:quarkus .mvn /code/.mvn
+#11 ERROR: failed to calculate checksum of ref 114961fb-5f1f-4031-92d3-2c68db2b7f58::ay8myqn1su8rns3prdwoedsxp: "/.mvn": not found
+
+#12 [vault-mock build 1/8] FROM quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-24@sha256:96e221e1069523964de56d7d7b6d9af0e9b861ff2a7c87c5b2a02ad156f2fba8
+#12 resolve quay.io/quarkus/ubi9-quarkus-mandrel-builder-image:jdk-24@sha256:96e221e1069523964de56d7d7b6d9af0e9b861ff2a7c87c5b2a02ad156f2fba8 0.0s done
+#12 sha256:57882a147a7889d5564a91e90f53b72051a513b6bc9e3606b62fff122873b97a 11.10kB / 11.10kB done
+#12 sha256:96e221e1069523964de56d7d7b6d9af0e9b861ff2a7c87c5b2a02ad156f2fba8 743B / 743B done
+#12 sha256:f2f9e5cc66534925a890adcb39fbf0e42e6cccc80733219e9625d5bc3f628842 3.46kB / 3.46kB done
+#12 CANCELED
+
+#13 [vault-mock stage-1 1/4] FROM quay.io/quarkus/ubi9-quarkus-micro-image:2.0@sha256:c0da7af9c09b8537add5f7d4764fcfc37d023e8993ac85ab89af3580b645c2bd
+#13 resolve quay.io/quarkus/ubi9-quarkus-micro-image:2.0@sha256:c0da7af9c09b8537add5f7d4764fcfc37d023e8993ac85ab89af3580b645c2bd 0.0s done
+#13 sha256:c0da7af9c09b8537add5f7d4764fcfc37d023e8993ac85ab89af3580b645c2bd 506B / 506B done
+#13 sha256:d4295e70be7c3df55523bcbcc0fd696d518484de2579d5d87546d422649a1296 875B / 875B done
+#13 sha256:0986a6ad1dd7999a7ae14376ea14322e4c174b4870b9f10371adcb3589cc47a6 6.24kB / 6.24kB done
+#13 CANCELED
+------
+ > [vault-mock build 2/8] COPY --chown=quarkus:quarkus --chmod=0755 mvnw /code/mvnw:
+------
+------
+ > [vault-mock build 3/8] COPY --chown=quarkus:quarkus .mvn /code/.mvn:
+------
+------
+ > [vault-mock build 4/8] COPY --chown=quarkus:quarkus pom.xml /code/:
+------
+------
+ > [vault-mock build 7/8] COPY src /code/src:
+------

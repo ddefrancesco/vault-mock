@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vault-mock
+  namespace: vault-mock
+  labels:
+    app: vault-mock
+    version: "1.0.1"
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: vault-mock
+  template:
+    metadata:
+      labels:
+        app: vault-mock
+        version: "1.0.1"
+    spec:
+      containers:
+      - name: vault-mock
+        image: ddefrancesco/vault-mock:1.0.1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: grpc
+          containerPort: 9000
+          protocol: TCP
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        
+        envFrom:
+        - configMapRef:
+            name: vault-mock-cm
+        
+        env:
+        - name: JAVA_OPTS
+          value: "-Xms128m -Xmx256m"
+        
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+        
+        livenessProbe:
+          httpGet:
+            path: /q/health/live
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 3
+          failureThreshold: 3
+        
+        readinessProbe:
+          httpGet:
+            path: /q/health/ready
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1001
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      
+      volumes:
+      - name: tmp
+        emptyDir: {}
+      
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - vault-mock
+              topologyKey: kubernetes.io/hostname

@@ -1,0 +1,28 @@
+# nginx-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ingress-nginx-controller
+  namespace: ingress-nginx
+data:
+  # Enable HTTP/2
+  use-http2: "true"
+  http2-max-concurrent-streams: "128"
+
+  # gRPC timeouts (in seconds)
+  proxy-read-timeout: "3600"
+  proxy-send-timeout: "3600"
+
+  # Keep-alive settings
+  keep-alive: "75"
+  keep-alive-requests: "100"
+
+  # Buffer settings for large messages
+  proxy-buffer-size: "16k"
+  proxy-buffers-number: "4"
+
+  # Enable backend HTTP/2
+  use-forwarded-headers: "true"
+
+  # gRPC-specific settings
+  grpc-buffer-size-kb: "64"

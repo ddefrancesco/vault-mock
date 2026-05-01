@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vault-mock-svc
+  namespace: vault-mock
+  labels:
+    app: vault-mock
+spec:
+  type: ClusterIP
+  selector:
+    app: vault-mock
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: vault-mock-headless
+#   namespace: vault-mock
+#   labels:
+#     app: vault-mock
+# spec:
+#   type: ClusterIP
+#   clusterIP: None
+#   selector:
+#     app: vault-mock
+#   ports:
+#   - name: grpc
+#     port: 9000
+#     targetPort: 9000
+#     protocol: TCP
+#   - name: http
+#     port: 8080
+#     targetPort: 8080
+#     protocol: TCP
